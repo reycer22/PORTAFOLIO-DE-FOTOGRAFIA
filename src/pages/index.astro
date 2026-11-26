@@ -1,0 +1,581 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const proyectos = [
+  {
+    id: "01",
+    titulo: "Escultura de Alambres",
+    ubicacion: "Centro Cultural de Chacao, Chacao",
+    img: "/fotos/foto1.jpg",
+    composicion: "Enfoque central en contrapicado (de abajo hacia arriba) para dar una sensación de altura y volumen a la estatua de alambres.",
+    luz: "Luz suave de la tarde reflejándose en las líneas metálicas de la escultura.",
+    edicion: "Editada en Lightroom Mobile: Aumenté la claridad y la textura para resaltar el detalle del alambre, bajé las sombras y apliqué un virado sutil a tonos fríos.",
+    software: "Lightroom Mobile",
+    tint: "#1b2836",
+    ink: "ink-light"
+  },
+  {
+    id: "02",
+    titulo: "Exposición Floral",
+    ubicacion: "Centro Cultural Chacao, Chacao",
+    img: "/fotos/foto2.jpg",
+    composicion: "Plano detalle / Regla de los tercios, enmarcando la exposición floral dentro del museo.",
+    luz: "Luz artificial suave de galería combinada con luz cenital.",
+    edicion: "Editada en VSCO: Ajusté el balance de blancos para calentar levemente la escena, aumenté la saturación en los tonos rojos/amarillos y recorté el encuadre para eliminar distracciones del fondo.",
+    software: "VSCO",
+    tint: "#f2c94c",
+    ink: "ink-dark"
+  },
+  {
+    id: "03",
+    titulo: "Paisaje de Rosas",
+    ubicacion: "El Hatillo",
+    img: "/fotos/foto3.jpg",
+    composicion: "Foto horizontal, plano general siguiendo la regla de los tercios con el paisaje de rosas en primer plano.",
+    luz: "Luz natural filtrada en hora dorada.",
+    edicion: "Editada en iPhone (Edición Nativa): Subí la exposición, aumenté el contraste, reajusté la intensidad de color y apliqué tonos oscuros en las sombras para darle un aire cinemático.",
+    software: "iPhone Nativo",
+    tint: "#d96b43",
+    ink: "ink-light"
+  },
+  {
+    id: "04",
+    titulo: "Alfombra Morada",
+    ubicacion: "Universidad Central de Venezuela (UCV)",
+    img: "/fotos/foto4.jpg",
+    composicion: "Ángulo picado (de arriba hacia abajo) enfocado en la alfombra natural de flores moradas en el piso, con perspectiva horizontal.",
+    luz: "Luz difusa matutina bajo la sombra de los árboles.",
+    edicion: "Editada en Snapseed: Apliqué la herramienta Pincel para darle más saturación selectiva a los tonos violetas/púrpuras, subí el brillo en el centro y recorté a formato 4:5.",
+    software: "Snapseed",
+    tint: "#4a2c5e",
+    ink: "ink-light"
+  },
+  {
+    id: "05",
+    titulo: "Árboles en Neblina",
+    ubicacion: "Hoyo de la Puerta",
+    img: "/fotos/foto5.jpg",
+    composicion: "Foto centrada, plano medio a través del follaje, enmarcando los árboles envueltos en neblina.",
+    luz: "Luz tenue, ambiental y fría, típica de la neblina densa.",
+    edicion: "Editada en Lightroom Mobile: Bajé la exposición global, desaturé levemente los verdes para acentuar el aspecto oscuro/misterioso y ajusté las altas luces para mantener la textura de la neblina.",
+    software: "Lightroom Mobile",
+    tint: "#24362d",
+    ink: "ink-light"
+  },
+  {
+    id: "06",
+    titulo: "Celular Retro",
+    ubicacion: "Centro Cultural Chacao, Chacao",
+    img: "/fotos/foto6.jpg",
+    composicion: "Plano medio centrado para resaltar la estatua del celular retro.",
+    luz: "Luz de estudio/exposición con sombras marcadas.",
+    edicion: "Editada en Lightroom Mobile: Modifiqué la curva de tonos enfocándome en los morados y violetas (HSL), subí el contraste dramático y reduje el ruido de la imagen.",
+    software: "Lightroom Mobile",
+    tint: "#6e358c",
+    ink: "ink-light"
+  },
+  {
+    id: "07",
+    titulo: "Texturas del Cielo I",
+    ubicacion: "La Vega",
+    img: "/fotos/foto7.jpg",
+    composicion: "Foto horizontal de composición limpia (espacio negativo), centrada exclusivamente en las texturas del cielo.",
+    luz: "Luz de pleno mediodía con alta densidad en los azulejos del cielo.",
+    edicion: "Editada en iPhone (Edición Nativa): Incrementé el punto negro para darle profundidad a las sombras de las nubes, aumenté la intensidad y reduje levemente el brillo.",
+    software: "iPhone Nativo",
+    tint: "#2b6cb0",
+    ink: "ink-light"
+  },
+  {
+    id: "08",
+    titulo: "Texturas del Cielo II",
+    ubicacion: "La Vega",
+    img: "/fotos/foto8.jpg",
+    composicion: "Foto horizontal de composición limpia (espacio negativo), centrada exclusivamente en las texturas del cielo.",
+    luz: "Luz de pleno mediodía con alta densidad en los azulejos del cielo.",
+    edicion: "Editada en iPhone (Edición Nativa): Incrementé el punto negro para darle profundidad a las sombras de las nubes, aumenté la intensidad y reduje levemente el brillo.",
+    software: "iPhone Nativo",
+    tint: "#90cdf4",
+    ink: "ink-dark"
+  },
+  {
+    id: "09",
+    titulo: "Las Meninas",
+    ubicacion: "Centro Cultural Chacao, Chacao",
+    img: "/fotos/foto9.jpg",
+    composicion: "Regla de los tercios, plano entero de la escultura urbana de Las Meninas.",
+    luz: "Luz natural de la mañana rebotando en el entorno urbano.",
+    edicion: "Editada en Snapseed: Utilicé la función 'Estructura' para realzar los detalles de la escultura, recorté el encuadre para balancear los bordes y ajusté el balance de blancos.",
+    software: "Snapseed",
+    tint: "#e6dfd3",
+    ink: "ink-dark"
+  },
+  {
+    id: "10",
+    titulo: "Cenit Solar",
+    ubicacion: "La California",
+    img: "/fotos/foto10.jpg",
+    composicion: "Plano cenital apuntando directamente al cielo, foto vertical centrada en el sol y el contraste de las nubes.",
+    luz: "Sol directo muy brillante (alto contraste).",
+    edicion: "Editada en Lightroom Mobile: Bajé drásticamente las altas luces para rescatar la silueta y textura de las nubes alrededor del sol, aumenté la claridad y corregí la viñeta.",
+    software: "Lightroom Mobile",
+    tint: "#f6ad55",
+    ink: "ink-dark"
+  },
+  {
+    id: "11",
+    titulo: "Estructura Astronómica",
+    ubicacion: "Último piso del Centro Comercial Millennium Mall, Los Dos Caminos",
+    img: "/fotos/foto11.jpg",
+    composicion: "Enfoque en la estructura geométrica del local de telas / área astronómica, aprovechando las líneas horizontales y diagonales.",
+    luz: "Luz ambiental cenital combinada con contraluz del tragaluz superior.",
+    edicion: "Editada en CapCut (Filtros de foto): Apliqué un ajuste de nitidez, aumenté el contraste para acentuar el diseño estructural y ajusté la temperatura a tonos fríos.",
+    software: "CapCut",
+    tint: "#132a3a",
+    ink: "ink-light"
+  },
+  {
+    id: "12",
+    titulo: "Rueda de la Fortuna",
+    ubicacion: "Parque Bimbolandia, Los Próceres",
+    img: "/fotos/foto12.jpg",
+    composicion: "De abajo hacia arriba (contrapicado), enmarcando la rueda de la fortuna contra el fondo del cielo.",
+    luz: "Luz natural filtrada de fin de la tarde.",
+    edicion: "Editada en VSCO: Aumenté la saturación de los colores primarios de la atracción, ajusté la vibranza y recorté la toma para centrar la simetría del eje de la Rueda.",
+    software: "VSCO",
+    tint: "#c53030",
+    ink: "ink-light"
+  },
+  {
+    id: "13",
+    titulo: "Horizonte en Terraza",
+    ubicacion: "Parroquia La Vega",
+    img: "/fotos/foto13.jpg",
+    composicion: "Foto horizontal desde el nivel superior / terraza, enmarcando el horizonte y la vista despejada del cielo.",
+    luz: "Luz de atardecer en hora dorada.",
+    edicion: "Editada en iPhone (Edición Nativa): Subí la calidez, aumenté los matices rosados/dorados en los tonos medios y bajé las luces para resaltar las siluetas urbanas.",
+    software: "iPhone Nativo",
+    tint: "#ed8936",
+    ink: "ink-dark"
+  },
+  {
+    id: "14",
+    titulo: "Silueta al Atardecer",
+    ubicacion: "El Paraíso",
+    img: "/fotos/foto14.jpg",
+    composicion: "Plano entero del árbol destacado, usando el cielo con tonos degradados como fondo (regla de los tercios).",
+    luz: "Luz suave de contraluz al caer la tarde.",
+    edicion: "Editada en Snapseed: Apliqué 'Contraste Tonal', aumenté las sombras para mantener el follaje en silueta y recorté la imagen a formato cuadrado (1:1).",
+    software: "Snapseed",
+    tint: "#2d1b36",
+    ink: "ink-light"
+  },
+  {
+    id: "15",
+    titulo: "Cielo Atardecido",
+    ubicacion: "La Vega",
+    img: "/fotos/foto15.jpg",
+    composicion: "Foto horizontal del horizonte, enfocada en la gradación de color de las nubes y el cielo atardecido.",
+    luz: "Luz cálida de atardecer con tonos predominantemente anaranjados y rojizos.",
+    edicion: "Editada en Lightroom Mobile: Aumenté la intensidad de los naranjas y amarillos mediante el mezclador HSL, bajé la exposición general para mayor dramatismo y suavicé la textura global.",
+    software: "Lightroom Mobile",
+    tint: "#ff4f1a",
+    ink: "ink-light"
+  }
+];
+---
+
+<BaseLayout title="Portafolio de Fotografía — Reycer Pimentel">
+  <!-- HERO INICIAL CON FICHA ACADÉMICA -->
+  <section class="section hero-editorial">
+    <div class="shell">
+      <div class="hero-top">
+        <span class="chip">ASIGNATURA: SISTEMAS MULTIMEDIA • DCM0901</span>
+        <span class="meta">CARACAS, VENEZUELA — 2026</span>
+      </div>
+
+      <h1 class="display display-xl hero-title">
+        <span class="mask-line" style="--i: 0;"><span>PORTAFOLIO DE</span></span>
+        <span class="mask-line" style="--i: 1;"><span><span class="signal-word">FOTOGRAFÍA.</span></span></span>
+      </h1>
+
+      <div class="student-strip rise" style="--i: 2;">
+        <div class="student-item">
+          <span class="meta">Autor / Estudiante</span>
+          <strong>Reycer Pimentel</strong>
+        </div>
+        <div class="student-item">
+          <span class="meta">Cédula de Identidad</span>
+          <strong>V-31.230.127</strong>
+        </div>
+        <div class="student-item">
+          <span class="meta">Cátedra / Código</span>
+          <strong>Sistemas Multimedia — DCM0901</strong>
+        </div>
+        <div class="student-item">
+          <span class="meta">Locación</span>
+          <strong>Caracas, Venezuela</strong>
+        </div>
+      </div>
+
+      <div class="hero-bottom rise" style="--i: 3;">
+        <p class="lead">
+          Bitácora fotográfica dividida en quince piezas visuales capturadas en distintas locaciones
+          de Caracas. Cada fotografía presenta su ficha técnica de composición, iluminación y revelado digital.
+        </p>
+        <a href="#proyecto-01" class="btn">
+          <span class="roll"><span data-text="Explorar serie (15)">Explorar serie (15)</span></span>
+          <span class="btn-dot">↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUES DE PROYECTOS USANDO LAS CLASES NATIVAS .on-tint DE LUCENTA -->
+  {proyectos.map((p, index) => (
+    <section
+      id={`proyecto-${p.id}`}
+      class={`section on-tint ${p.ink} project-band`}
+      style={`--tint: ${p.tint};`}
+    >
+      <div class="shell">
+        <div class={`band-grid ${index % 2 === 1 ? "is-reversed" : ""}`}>
+          <!-- COLUMNA IMAGEN -->
+          <div class="band-media group">
+            <div
+              class="media reveal-img frame-card"
+              role="button"
+              tabindex="0"
+              aria-label={`Ampliar ${p.titulo}`}
+              data-img={p.img}
+              data-title={p.titulo}
+              data-loc={p.ubicacion}
+              data-comp={p.composicion}
+              data-luz={p.luz}
+              data-ed={p.edicion}
+            >
+              <img class="zoom-img" src={p.img} alt={p.titulo} loading="lazy" />
+              <div class="media-badges">
+                <span class="chip chip-solid">#{p.id}</span>
+                <span class="chip chip-solid">{p.software}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA FICHA TÉCNICA -->
+          <div class="band-info reveal">
+            <div class="band-head">
+              <p class="meta">PROYECTO {p.id} / 15 — {p.ubicacion}</p>
+              <h2 class="display display-lg">{p.titulo}</h2>
+            </div>
+
+            <div class="specs-list">
+              <div class="spec-row">
+                <span class="meta">Composición / Encuadre</span>
+                <p>{p.composicion}</p>
+              </div>
+              <div class="spec-row">
+                <span class="meta">Iluminación</span>
+                <p>{p.luz}</p>
+              </div>
+              <div class="spec-row">
+                <span class="meta">Edición Realizada</span>
+                <p>{p.edicion}</p>
+              </div>
+            </div>
+
+            <div class="band-actions">
+              <button
+                type="button"
+                class="btn btn-ghost open-lb"
+                data-img={p.img}
+                data-title={p.titulo}
+                data-loc={p.ubicacion}
+                data-comp={p.composicion}
+                data-luz={p.luz}
+                data-ed={p.edicion}
+              >
+                <span class="roll"><span data-text="Ampliar fotografía">Ampliar fotografía</span></span>
+                <span class="btn-dot">↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- CIERRE EN SECCIÓN OSCURA (.on-ink) CON DATOS DEL AUTOR -->
+  <section class="section on-ink footer-band">
+    <div class="shell footer-inner">
+      <div>
+        <p class="meta">SISTEMAS MULTIMEDIA (DCM0901) • CARACAS, VENEZUELA</p>
+        <h2 class="display display-md">Reycer Pimentel — V-31.230.127</h2>
+      </div>
+      <a href="#top" class="btn">
+        <span class="roll"><span data-text="Volver arriba">Volver arriba</span></span>
+        <span class="btn-dot">↑</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- VISOR LIGHTBOX -->
+  <dialog id="lightbox" class="lb-modal on-ink">
+    <div class="lb-box">
+      <button id="lb-close" class="arrow-circle lb-close-btn" aria-label="Cerrar">✕</button>
+      <div class="lb-photo">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lb-text">
+        <p id="lb-loc" class="meta"></p>
+        <h3 id="lb-title" class="display display-sm"></h3>
+        <div class="lb-meta-list">
+          <div>
+            <span class="meta">Composición</span>
+            <p id="lb-comp"></p>
+          </div>
+          <div>
+            <span class="meta">Luz</span>
+            <p id="lb-luz"></p>
+          </div>
+          <div>
+            <span class="meta">Edición</span>
+            <p id="lb-ed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.getElementById("lightbox") as HTMLDialogElement;
+  const closeBtn = document.getElementById("lb-close");
+  const lbImg = document.getElementById("lb-img") as HTMLImageElement;
+  const lbTitle = document.getElementById("lb-title");
+  const lbLoc = document.getElementById("lb-loc");
+  const lbComp = document.getElementById("lb-comp");
+  const lbLuz = document.getElementById("lb-luz");
+  const lbEd = document.getElementById("lb-ed");
+
+  function openLightbox(el: HTMLElement) {
+    if (lbImg) lbImg.src = el.dataset.img || "";
+    if (lbTitle) lbTitle.textContent = el.dataset.title || "";
+    if (lbLoc) lbLoc.textContent = el.dataset.loc || "";
+    if (lbComp) lbComp.textContent = el.dataset.comp || "";
+    if (lbLuz) lbLuz.textContent = el.dataset.luz || "";
+    if (lbEd) lbEd.textContent = el.dataset.ed || "";
+    dialog?.showModal();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-img]").forEach((trigger) => {
+    trigger.addEventListener("click", () => openLightbox(trigger));
+  });
+
+  closeBtn?.addEventListener("click", () => dialog?.close());
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  /* Hero editorial sobre --paper original */
+  .hero-editorial {
+    padding-top: clamp(3.5rem, 6vw, 6rem);
+    padding-bottom: clamp(4rem, 6vw, 6rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+  }
+  .hero-title {
+    margin-bottom: 2.5rem;
+  }
+  .signal-word {
+    color: var(--signal);
+  }
+
+  /* Barra de datos del estudiante */
+  .student-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2rem;
+  }
+  .student-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .student-item strong {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hero-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+  }
+  .hero-bottom .lead {
+    max-width: 44rem;
+  }
+
+  /* Bandas de color por proyecto (.on-tint) */
+  .project-band {
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.4s ease;
+  }
+  .band-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(2rem, 5vw, 5.5rem);
+    align-items: center;
+  }
+  .band-grid.is-reversed .band-media {
+    order: 2;
+  }
+  .band-grid.is-reversed .band-info {
+    order: 1;
+  }
+
+  .frame-card {
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 3;
+    cursor: zoom-in;
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.35);
+  }
+  .media-badges {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .band-head {
+    margin-bottom: 2rem;
+  }
+  .band-head .meta {
+    margin-bottom: 0.65rem;
+  }
+
+  .specs-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+  .spec-row {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 0.35rem;
+  }
+  .spec-row p {
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .band-actions {
+    margin-top: 2rem;
+  }
+
+  /* Footer */
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+  .footer-inner .meta {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Lightbox */
+  .lb-modal {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 0;
+    max-width: 68rem;
+    width: 92vw;
+    margin: auto;
+    box-shadow: 0 32px 90px rgb(0 0 0 / 0.85);
+  }
+  .lb-modal::backdrop {
+    background: rgb(13 13 12 / 0.86);
+    backdrop-filter: blur(8px);
+  }
+  .lb-box {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .lb-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .lb-photo {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lb-photo img {
+    max-height: 82vh;
+    width: 100%;
+    object-fit: contain;
+  }
+  .lb-text {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .lb-meta-list {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  .lb-meta-list p {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    margin-top: 0.2rem;
+  }
+
+  @media (max-width: 900px) {
+    .band-grid,
+    .lb-box {
+      grid-template-columns: 1fr;
+    }
+    .band-grid.is-reversed .band-media,
+    .band-grid.is-reversed .band-info {
+      order: unset;
+    }
+  }
+</style>
